@@ -54,56 +54,43 @@
         © 2025 RVM HSM Design & Developed By Paramons Software
     </div>
 
-    <script>
-    const emailInput = document.getElementById("email");
-    const passwordInput = document.getElementById("password");
-    const rememberMeCheckbox = document.getElementById("remember-me");
-    const loginForm = document.querySelector("form");
+   <script>
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const rememberMeCheckbox = document.getElementById("remember-me");
+const loginForm = document.querySelector("form");
 
-    // Load saved credentials on page load
-    window.addEventListener("load", () => {
-    const savedEmail = localStorage.getItem("savedEmail");
-    const savedPassword = localStorage.getItem("savedPassword");
+// Load saved email (not password!) on page load
+window.addEventListener("load", () => {
+  const savedEmail = localStorage.getItem("savedEmail");
+  if (savedEmail) {
+    emailInput.value = savedEmail;
+    rememberMeCheckbox.checked = true;
+  }
+});
 
-    if (savedEmail && savedPassword) 
-    {
-      emailInput.value = savedEmail;
-      passwordInput.value = savedPassword;
-      rememberMeCheckbox.checked = true;
+// Handle login
+loginForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const email = emailInput.value.trim();
+  const password = passwordInput.value.trim();
+
+  if (email && password) {
+    // Save email only if "Remember Me" is checked
+    if (rememberMeCheckbox.checked) {
+      localStorage.setItem("savedEmail", email);
+    } else {
+      localStorage.removeItem("savedEmail");
     }
-    });
 
-    // Handle login
-    loginForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-
-    const email = emailInput.value.trim();
-    const password = passwordInput.value.trim();
-
-    if (email && password) {
-      // Save credentials if "Remember Me" is checked
-      if (rememberMeCheckbox.checked) 
-      {
-        localStorage.setItem("savedEmail", email);
-        localStorage.setItem("savedPassword", password);
-      } 
-      else 
-      {
-        localStorage.removeItem("savedEmail");
-        localStorage.removeItem("savedPassword");
-      }
-      // Redirect to main page
-      window.location.href = "phase2.html";
-    } 
-    else 
-        {
-            alert("Please enter both Email and Password!");
-        }
-    });
-    </script>
-
-</body>
-</html>
+    // Redirect safe
+    window.location.href = "phase2.html";
+  } else {
+    alert("Please enter both Email and Password!");
+  }
+});
+</script>
 
 
 
